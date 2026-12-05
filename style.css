@@ -241,3 +241,306 @@ section {
             text-align: center;
         }
 }
+
+/* ===== INTERACTIVE FEATURES (works with script.js) ===== */
+
+html { scroll-behavior: smooth; }
+
+.nav-list a:focus-visible,
+.btn:focus-visible,
+.filter-btn:focus-visible,
+.icon-btn:focus-visible {
+        outline: 3px solid #292629;
+        outline-offset: 2px;
+}
+
+/* Mobile menu button */
+.menu-toggle {
+        display: none;
+        padding: 8px 20px;
+        border: 2px solid #292629;
+        border-radius: 999px;
+        background: transparent;
+        color: #292629;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+}
+
+/* Shop filters */
+.filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+}
+
+.filter-btn {
+        padding: 8px 20px;
+        border: 2px solid #292629;
+        border-radius: 999px;
+        background: transparent;
+        color: #292629;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.95rem;
+        cursor: pointer;
+}
+
+.filter-btn:hover { background-color: #F5E8E8; }
+
+.filter-btn.active {
+        background-color: #292629;
+        color: #FFF8E7;
+}
+
+.shop-status { margin: 0 0 16px; }
+
+/* Product cards */
+.product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 24px;
+}
+
+.product {
+        display: flex;
+        flex-direction: column;
+        background-color: #F5E8E8;
+        border-radius: 12px;
+        overflow: hidden;
+}
+
+.product-swatch {
+        position: relative;
+        height: 170px;
+}
+
+.product-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 2px 12px;
+        border-radius: 999px;
+        background-color: #292629;
+        color: #FFF8E7;
+        font-size: 0.8rem;
+}
+
+.product-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 6px;
+        padding: 16px;
+}
+
+.product-body h3 { margin: 0; font-size: 1.05rem; }
+.product-body p { margin: 0; font-size: 0.9rem; }
+.product-price { font-weight: 600; font-size: 1.1rem; }
+
+.product-body select {
+        padding: 6px 8px;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background-color: #FFF8E7;
+        color: #292629;
+        font-family: "Poppins", sans-serif;
+}
+
+.product-body .btn {
+        margin-top: auto;
+        padding: 8px 16px;
+        font-size: 0.95rem;
+}
+
+/* Contact form feedback */
+.error {
+        min-height: 1.2em;
+        margin-top: -4px;
+        color: #9b1c31;
+        font-size: 0.85rem;
+}
+
+.contact input.invalid,
+.contact textarea.invalid { border-color: #9b1c31; }
+
+.char-count {
+        align-self: flex-end;
+        font-size: 0.8rem;
+}
+
+.form-success {
+        margin: 8px 0 0;
+        font-weight: 600;
+}
+
+/* Cart drawer */
+.overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(41, 38, 41, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        z-index: 40;
+}
+
+.overlay.show { opacity: 1; pointer-events: auto; }
+
+.cart-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        width: min(380px, 100%);
+        height: 100%;
+        background-color: #FFF8E7;
+        box-shadow: -4px 0 16px rgba(41, 38, 41, 0.2);
+        transform: translateX(100%);
+        transition: transform 0.3s;
+        z-index: 50;
+}
+
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 24px;
+        background-color: #F5E8E8;
+}
+
+.cart-head h2 { margin: 0; font-size: 1.3rem; }
+
+.icon-btn {
+        border: none;
+        background: transparent;
+        color: #292629;
+        font-size: 2rem;
+        line-height: 1;
+        cursor: pointer;
+}
+
+.cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 24px;
+}
+
+.cart-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 0;
+        border-bottom: 1px solid #D7E4D1;
+}
+
+.cart-item-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 600;
+}
+
+.cart-item small { display: block; font-weight: 400; }
+
+.qty {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+}
+
+.qty button {
+        width: 30px;
+        height: 30px;
+        border: 2px solid #292629;
+        border-radius: 50%;
+        background: transparent;
+        color: #292629;
+        font-weight: 600;
+        cursor: pointer;
+}
+
+.qty button:hover { background-color: #D7E4D1; }
+
+.remove-btn {
+        margin-left: auto;
+        border: none;
+        background: transparent;
+        color: #9b1c31;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        text-decoration: underline;
+}
+
+.cart-foot {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 24px 24px;
+        background-color: #D7E4D1;
+}
+
+.cart-total { margin: 0; font-size: 1.15rem; }
+
+/* Back to top button */
+.to-top {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 46px;
+        height: 46px;
+        border: none;
+        border-radius: 50%;
+        background-color: #292629;
+        color: #FFF8E7;
+        font-size: 1.3rem;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        z-index: 30;
+}
+
+.to-top.show { opacity: 1; pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .cart-drawer, .overlay, .to-top { transition: none; }
+}
+
+@media (max-width: 700px) {
+        .menu-toggle { display: inline-block; }
+        .nav-list { display: none; }
+        .nav-list.open { display: flex; }
+}
+
+.visually-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+}
+
+.product-swatch img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+}
+
+/* Sticky header: stays at the top while scrolling */
+.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+}
+
+/* Keeps section titles from hiding under the sticky header */
+html {
+        scroll-padding-top: 110px;
+}

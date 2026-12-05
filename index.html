@@ -5,8 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Unfold - Women's Clothing Boutique</title>
         <link rel="stylesheet" href="style.css">
-</html> 
-<head>
+    </head>
     <body>
         <!-- Header Section -->
         <header class="site-header">
@@ -14,14 +13,17 @@
                 <img class="logo-img" src="images.png" alt="UNFOLD Women's Clothing Boutique" width="70" height="70">
                 <span>UNFOLD</span>
             </a>
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+            
             <!-- Navigation Menu -->
             <nav>
-                <ul class="nav-list">
+                <ul class="nav-list" id="nav-list">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="#">Shop</a></li>
+                    <li><a href="#shop">Shop</a></li>
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#contact">Contact Us</a></li>
-                    <li><a href="#">Cart</a></li>
+                    <li><a href="#" id="cart-toggle">Cart (<span id="cart-count">0</span>)</a></li>
                     <li><a href="#">My Account</a></li>
                 </ul>
             </nav>
@@ -35,16 +37,32 @@
                 <p class="tagline">Style that unfolds you. Find high-quality outfits that match your personal style and your budget.</p>
                 <div class="hero-buttons">
                     <a href="#" class="btn">Shop Now</a>
-                    <a href="#features" class="btn btn-outline">Explore Collection</a>
+                    <a href="#features" class="btn btn-outline">Explore Our Collections</a>
                 </div>
             </section>
+
+                <!-- Shop Section (created by script)-->
+            <section class="shop" id="shop">
+                <h2>Shop the Collection</h2>
+                <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter products by category">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="tops">Tops</button>
+                    <button class="filter-btn" data-category="dresses">Dresses</button>
+                    <button class="filter-btn" data-category="bottoms">Bottoms</button>
+                    <button class="filter-btn" data-category="sets">Matching Sets</button>
+                    <button class="filter-btn" data-category="new">New Arrivals</button>
+                </div>
+                <p class="shop-status" id="shop-status" aria-live="polite"></p>
+                <div class="product-grid" id="product-grid"></div>
+            </section>
+
 
             <!-- About Section -->
             <section class="about" id="about">
                 <img src="images.png" alt="UNFOLD LOGO" width="260" height="260">
                 <div class="about-text">
                 <h2>About Us</h2>
-                <p>UNFOLD  is a women's clothing boutique offering fashionable, high quality clothes imported from Thailand were prices stays wallet friendly.</p>
+                <p>UNFOLD  is a women's clothing boutique offering fashionable, high quality clothes imported from Thailand where prices stay wallet friendly.</p>
                 <p>We  believe everyday outfits should help you express who you are. Browse our collections, find your next favourite look, and let your style unfold.</p>    
                 </div>
             </section>
@@ -59,15 +77,15 @@
                     </div>
                     <div class="feature">
                         <h3>Product Details</h3>
-                        <p>See Photos, descriptions, prices, sizes, and colors before you buy.</p>
+                        <p>See photos, descriptions, prices, sizes, and colors before you buy.</p>
                     </div>
                     <div class="feature">
                         <h3>Cart and Checkout</h3>
-                        <p>Pick your favourite, review your selection, and checkout with ease.</p>
+                        <p>Pick your favourites, review your selection, and checkout with ease.</p>
                     </div>
                     <div class="feature">
                         <h3>Customer Contact Form</h3>
-                        <p>Ask about our products, sizes, availability, and orders status anytime.</p>
+                        <p>Ask about our products, sizes, availability, and order status anytime.</p>
                     </div> 
                     <div class="feature">
                         <h3>About Us</h3>
@@ -79,24 +97,52 @@
             <!-- Contact Section -->
             <section class="contact" id="contact">
                 <h2>Contact Us</h2>
-                <form action="#" method="post">
+                <form action="#" method="post" id="contact-form" novalidate>
                     <label for="name">Name:</label>
                     <input type="text" id="name" name="name" required>
+                    <span class="error" id="name-error"></span>
+
 
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" required>
+                    <span class="error" id="email-error"></span>
 
                     <label for="message">Message:</label>
                     <textarea id="message" name="message" required></textarea>
-
+                    <span class="char-count" id="char-count">0 / 300</span>
+                    <span class="error" id="message-error"></span>
+                
                     <button type="submit" class="btn">Send Message</button>
+                    <p class="form-success" id="form-success" role="status"></p>
                 </form>
             </section>
         </main>
+
+        <!-- Cart Drawer  -->
+                <div class="overlay" id="overlay"></div>
+        <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+            <div class="cart-head">
+                <h2>Your Cart</h2>
+                <button class="icon-btn" id="cart-close" aria-label="Close cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-foot">
+                <p class="cart-total">Total: <strong id="cart-total">₱0</strong></p>
+                <button class="btn" id="checkout-btn">Checkout</button>
+                <button class="btn btn-outline" id="clear-btn">Clear Cart</button>
+                <p class="form-success" id="checkout-msg" role="status"></p>
+            </div>
+        </aside>
+
+        <!-- Back to top -->
+        <button class="to-top" id="to-top" aria-label="Back to top">&uarr;</button>
+
         <!-- Footer Section-->
         <footer class="site-footer">
             <p>Contact: 09915777359</p>
             <p>&copy; 2026. Website developed by Airich Faye Udal.</p>
         </footer>
-</body>
+
+        <script src="script.js"></script>
+    </body>
 </html>
