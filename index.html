@@ -24,7 +24,7 @@
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#contact">Contact Us</a></li>
                     <li><a href="#" id="cart-toggle">Cart (<span id="cart-count">0</span>)</a></li>
-                    <li><a href="#">My Account</a></li>
+                    <li><a href="#" id="account-toggle">My Account</a></li>
                 </ul>
             </nav>
         </header>
@@ -34,8 +34,7 @@
              <!-- Hero Section -->
             <section class="hero">
                 <h1>Trendy, affordable women's fashion from Thailand</h1>
-                <p class="tagline">Style that unfolds you. Find high-quality outfits that match your personal style and your budget.</p>
-                <div class="hero-buttons">
+                <p class="tagline"><span class="tagline-lead"> <i>Style that unfolds you.</i></span> Find high-quality outfits that match your personal style and your budget.</p>                <div class="hero-buttons">
                     <a href="#" class="btn">Shop Now</a>
                     <a href="#features" class="btn btn-outline">Explore Our Collections</a>
                 </div>
@@ -142,7 +141,55 @@
             <p>Contact: 09915777359</p>
             <p>&copy; 2026. Website developed by Airich Faye Udal.</p>
         </footer>
+        
+        <!-- Account Modal -->
+<div class="modal" id="account-modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="account-title">
+        <button class="icon-btn modal-close" id="account-close" aria-label="Close">&times;</button>
 
+        <!-- Shown when logged out -->
+        <div id="auth-view">
+            <h2 id="account-title">My Account</h2>
+            <p class="auth-note" id="auth-note"></p>
+            <div class="tabs">
+                <button class="tab active" data-tab="login">Log In</button>
+                <button class="tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form" novalidate>
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password">
+                <span class="error" id="login-error"></span>
+                <button type="submit" class="btn">Log In</button>
+            </form>
+
+            <form id="signup-form" class="auth-form" hidden novalidate>
+                <label for="signup-name">Name:</label>
+                <input type="text" id="signup-name">
+                <label for="signup-email">Email:</label>
+                <input type="email" id="signup-email">
+                <label for="signup-password">Password (6+ characters):</label>
+                <input type="password" id="signup-password">
+                <label for="signup-confirm">Confirm password:</label>
+                <input type="password" id="signup-confirm">
+                <span class="error" id="signup-error"></span>
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+            <p class="auth-note">Demo only. Please don't use a real password.</p>
+        </div>
+
+        <!-- Shown when logged in -->
+        <div id="profile-view" hidden>
+            <h2>Hi, <span id="profile-name"></span>!</h2>
+            <p id="profile-email"></p>
+            <h3>Order History</h3>
+            <div id="order-list"></div>
+            <button class="btn btn-outline" id="logout-btn">Log Out</button>
+        </div>
+    </div>
+</div>
         <script src="script.js"></script>
     </body>
 </html>

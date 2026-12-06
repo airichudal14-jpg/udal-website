@@ -27,17 +27,17 @@ navList.addEventListener("click", (e) => {
 // "image" is the photo file inside the images folder. If the file is missing,
 // the card shows the colored "color" block instead.
 const products = [
-    { id: 1, image: "images/knit-top.jpg", name: "Cropped Knit Top",      category: "tops",    price: 399,  color: "#F5E8E8", desc: "Soft, stretchy and easy to style.", isNew: true },
-    { id: 2, image: "images/satin-cami.jpg", name: "Satin Cami Top",        category: "tops",    price: 349,  color: "#D7E4D1", desc: "Smooth satin with adjustable straps.", isNew: false },
-    { id: 3, image: "images/floral-midi.jpg", name: "Floral Midi Dress",     category: "dresses", price: 899,  color: "#F2C9C9", desc: "Light fabric for everyday outings.", isNew: true },
-    { id: 4, image: "images/sage-wrap.jpg", name: "Sage Wrap Dress",       category: "dresses", price: 999,  color: "#C3D2BC", desc: "A flattering wrap fit in sage green.", isNew: false },
-    { id: 5, image: "images/trousers.jpg", name: "High-Waist Trousers",   category: "bottoms", price: 599,  color: "#E8DCC8", desc: "Comfortable wide-leg cut.", isNew: false },
-    { id: 6, image: "images/pleated-skirt.jpg", name: "Pleated Mini Skirt",    category: "bottoms", price: 449,  color: "#F5E8E8", desc: "Pleats that move with you.", isNew: true },
-    { id: 7, image: "images/linen-set.jpg", name: "Linen Co-ord Set",      category: "sets",    price: 1199, color: "#D7E4D1", desc: "Matching top and pants in breathable linen.", isNew: false },
-    { id: 8, image: "images/lounge-set.jpg", name: "Ribbed Lounge Set",     category: "sets",    price: 1049, color: "#F2C9C9", desc: "Cozy matching set for home or errands.", isNew: true }
+    { id: 1, image: "images/knit-top.jpg", name: "Cropped Knit Top",      category: "tops",    price: 299,  color: "#F5E8E8", desc: "Soft, stretchy and easy to style.", isNew: true },
+    { id: 2, image: "images/satin-cami.jpg", name: "Satin Cami Top",        category: "tops",    price: 299,  color: "#D7E4D1", desc: "Smooth satin with adjustable straps.", isNew: false },
+    { id: 3, image: "images/floral-midi.jpg", name: "Floral Midi Dress",     category: "dresses", price: 599,  color: "#F2C9C9", desc: "Light fabric for everyday outings.", isNew: true },
+    { id: 4, image: "images/sage-wrap.jpg", name: "Sage Wrap Dress",       category: "dresses", price: 699,  color: "#C3D2BC", desc: "A flattering wrap fit in sage green.", isNew: false },
+    { id: 5, image: "images/trousers.jpg", name: "High-Waist Trousers",   category: "bottoms", price: 399,  color: "#E8DCC8", desc: "Comfortable wide-leg cut.", isNew: false },
+    { id: 6, image: "images/pleated-skirt.jpg", name: "Pleated Mini Skirt",    category: "bottoms", price: 249,  color: "#F5E8E8", desc: "Pleats that move with you.", isNew: true },
+    { id: 7, image: "images/linen-set.jpg", name: "Linen Co-ord Set",      category: "sets",    price: 899, color: "#D7E4D1", desc: "Matching top and pants in breathable linen.", isNew: false },
+    { id: 8, image: "images/lounge-set.jpg", name: "Ribbed Lounge Set",     category: "sets",    price: 859, color: "#F2C9C9", desc: "Cozy matching set for home or errands.", isNew: true }
 ];
 
-const sizes = ["S", "M", "L", "XL"];
+const sizes = ["s", "m", "l", "xl"];
 const grid = document.getElementById("product-grid");
 const shopStatus = document.getElementById("shop-status");
 const filterBar = document.getElementById("filter-bar");
@@ -192,15 +192,29 @@ document.getElementById("clear-btn").addEventListener("click", () => {
     renderCart();
 });
 
+//-- The new one --
 document.getElementById("checkout-btn").addEventListener("click", () => {
     if (cart.length === 0) {
         checkoutMsg.textContent = "Your cart is empty.";
         return;
     }
+    const user = getUser();
+    if (!user) {
+        closeCart();
+        openAccount("Please log in or sign up to checkout.");
+        return;
+    }
+    user.orders.push({
+        date: new Date().toLocaleDateString("en-PH"),
+        total: cart.reduce((sum, i) => sum + i.price * i.qty, 0),
+        items: cart.map((i) => `${i.qty}x ${i.name} (${i.size})`).join(", ")
+    });
+    saveUser(user);
     cart = [];
     renderCart();
     checkoutMsg.textContent = "Thank you! Your order has been placed.";
 });
+
 
 // ---------- 4. Contact form ----------
 const form = document.getElementById("contact-form");
@@ -249,6 +263,145 @@ window.addEventListener("scroll", () => {
 });
 toTop.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ---------- 7. My Account (demo: saved in this browser only) ----------
+const accountModal = document.getElementById("account-modal");
+const authView = document.getElementById("auth-view");
+const profileView = document.getElementById("profile-view");
+const loginForm = document.getElementById("login-form");
+const signupForm = document.getElementById("signup-form");
+const accountLink = document.getElementById("account-toggle");
+let currentEmail = localStorage.getItem("unfoldCurrent");
+
+function getUsers() {
+    try {
+        return JSON.parse(localStorage.getItem("unfoldUsers")) || [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function getUser() {
+    return getUsers().find((u) => u.email === currentEmail);
+}
+
+function saveUser(user) {
+    const users = getUsers();
+    const index = users.findIndex((u) => u.email === user.email);
+    if (index === -1) users.push(user);
+    else users[index] = user;
+    localStorage.setItem("unfoldUsers", JSON.stringify(users));
+}
+
+function showAccountView() {
+    const user = getUser();
+    if (user) {
+        authView.hidden = true;
+        profileView.hidden = false;
+        document.getElementById("profile-name").textContent = user.name;
+        document.getElementById("profile-email").textContent = user.email;
+        const list = document.getElementById("order-list");
+        if (user.orders.length === 0) {
+            list.innerHTML = "<p>No orders yet.</p>";
+        } else {
+            list.innerHTML = [...user.orders].reverse().map((o) => `
+                <div class="order">
+                    <strong>${o.date}</strong> - ${peso(o.total)}<br>
+                    <small>${o.items}</small>
+                </div>`).join("");
+        }
+        accountLink.textContent = "Hi, " + user.name.split(" ")[0];
+    } else {
+        authView.hidden = false;
+        profileView.hidden = true;
+        accountLink.textContent = "My Account";
+    }
+}
+
+function openAccount(note) {
+    showAccountView();
+    document.getElementById("auth-note").textContent = note || "";
+    accountModal.classList.add("open");
+    accountModal.setAttribute("aria-hidden", "false");
+}
+
+function closeAccount() {
+    accountModal.classList.remove("open");
+    accountModal.setAttribute("aria-hidden", "true");
+}
+
+accountLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    openAccount();
+});
+document.getElementById("account-close").addEventListener("click", closeAccount);
+accountModal.addEventListener("click", (e) => {
+    if (e.target === accountModal) closeAccount();   // click outside the box
+});
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAccount();
+});
+
+// Log In / Sign Up tabs
+document.querySelectorAll(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const isLogin = tab.dataset.tab === "login";
+        loginForm.hidden = !isLogin;
+        signupForm.hidden = isLogin;
+    });
+});
+
+// Sign up
+signupForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("signup-name").value.trim();
+    const email = document.getElementById("signup-email").value.trim().toLowerCase();
+    const password = document.getElementById("signup-password").value;
+    const confirm = document.getElementById("signup-confirm").value;
+    const error = document.getElementById("signup-error");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name.length < 2) { error.textContent = "Please enter your name."; return; }
+    if (!emailPattern.test(email)) { error.textContent = "Please enter a valid email."; return; }
+    if (password.length < 6) { error.textContent = "Password must be at least 6 characters."; return; }
+    if (password !== confirm) { error.textContent = "Passwords do not match."; return; }
+    if (getUsers().some((u) => u.email === email)) { error.textContent = "That email already has an account."; return; }
+
+    saveUser({ name: name, email: email, password: password, orders: [] });
+    currentEmail = email;
+    localStorage.setItem("unfoldCurrent", email);
+    signupForm.reset();
+    error.textContent = "";
+    showAccountView();
+});
+
+// Log in
+loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("login-email").value.trim().toLowerCase();
+    const password = document.getElementById("login-password").value;
+    const error = document.getElementById("login-error");
+    const user = getUsers().find((u) => u.email === email && u.password === password);
+
+    if (!user) {
+        error.textContent = "Wrong email or password.";
+        return;
+    }
+    currentEmail = email;
+    localStorage.setItem("unfoldCurrent", email);
+    loginForm.reset();
+    error.textContent = "";
+    showAccountView();
+});
+
+// Log out
+document.getElementById("logout-btn").addEventListener("click", () => {
+    currentEmail = null;
+    localStorage.removeItem("unfoldCurrent");
+    showAccountView();
 });
 
 // ---------- Start ----------

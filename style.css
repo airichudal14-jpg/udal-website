@@ -80,21 +80,27 @@ section {
 }
 
 .hero {
-        padding: 72px 40px;
-        background-color: #D7E4D1;
+        padding: 50px 50px;
+        background-image: url("background.png");
+        background-size: cover;
         border-radius: 16px;
 }
 
 .hero h1 {
-        max-width: 16em;
-        margin: 0 0 16px;
-        font-size: 2.6rem;
+        max-width: 15em;
+        margin: 0 0 20px;
+        font-size: 2.30rem;
 }
 
 .tagline {
-        max-width: 34em;
-        margin: 0 0 32px;
-        font-size: 1.1rem;
+        max-width: 30em;
+        margin: 0 0 55px;
+        font-size: 1.0rem;
+}
+
+.tagline-lead {
+        display: block;
+        text-align: center;
 }
 
 .hero-buttons {
@@ -151,15 +157,15 @@ section {
 /* Features Section */
 .feature-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(3, minmax(20px, 1fr));
+        gap: 20px;
        
 }
 
 .feature {
         padding: 24px;
         background-color: #F5E8E8;
-        border-radius: 12px;
+        border-radius: 10px;
 }
 
 .feature h3 {
@@ -527,13 +533,39 @@ html { scroll-behavior: smooth; }
         white-space: nowrap;
 }
 
+.product-swatch {
+        height: 240px;                 
+        overflow: hidden;
+        background-color: #ffffff !important;   
+}
+
 .product-swatch img {
-        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center;      
+        transition: transform 0.35s ease;
 }
 
+.product:hover .product-swatch img {
+        object-fit: contain;          
+        animation: reveal 0.35s ease;
+}
+
+@keyframes reveal {
+        from { transform: scale(1.12); }
+        to   { transform: scale(1); }
+}
+
+/* Lift the whole card a little */
+.product {
+        transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 24px rgba(41, 38, 41, 0.18);
+}
 /* Sticky header: stays at the top while scrolling */
 .site-header {
         position: sticky;
@@ -545,3 +577,102 @@ html { scroll-behavior: smooth; }
 html {
         scroll-padding-top: 110px;
 }
+
+/* ===== My Account ===== */
+[hidden] { display: none !important; }
+
+.modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(41, 38, 41, 0.55);
+        z-index: 60;
+}
+
+.modal.open { display: flex; }
+
+.modal-box {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 28px;
+        background-color: #FFF8E7;
+        border-radius: 16px;
+}
+
+.modal-box h2 { margin: 0 0 12px; }
+.modal-box h3 { margin: 20px 0 8px; font-size: 1.05rem; }
+
+.modal-close {
+        position: absolute;
+        top: 10px;
+        right: 16px;
+}
+
+.tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+}
+
+.tab {
+        flex: 1;
+        padding: 8px;
+        border: 2px solid #292629;
+        border-radius: 999px;
+        background: transparent;
+        color: #292629;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+}
+
+.tab.active {
+        background-color: #292629;
+        color: #FFF8E7;
+}
+
+.auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px;
+        background-color: #D7E4D1;
+        border-radius: 12px;
+}
+
+.auth-form label { font-weight: 600; }
+
+.auth-form input {
+        padding: 10px 12px;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background-color: #FFF8E7;
+        color: #292629;
+        font-family: "Poppins", sans-serif;
+        font-size: 1rem;
+}
+
+.auth-form input:focus {
+        outline: none;
+        border-color: #292629;
+}
+
+.auth-form .btn { align-self: flex-start; margin-top: 8px; }
+
+.auth-note { margin: 8px 0; font-size: 0.85rem; }
+
+.order {
+        margin-bottom: 10px;
+        padding: 12px;
+        background-color: #F5E8E8;
+        border-radius: 10px;
+        font-size: 0.9rem;
+}
+
+#logout-btn { margin-top: 16px; }
