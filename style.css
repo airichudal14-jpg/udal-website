@@ -228,27 +228,6 @@ section {
         margin: 4px 0;
 }
 
-/* Small Screens - Mobile Friendly Design */
-@media (max-width: 700px) {
-        .site-header {
-            flex-direction: column;
-            padding: 12px 20px;
-        }
-        .nav-list {
-            justify-content: center;
-        }
-        .hero {
-            padding: 48px 24px;
-        }
-        .hero h1 {
-            font-size: 1.9rem;
-        }
-        .about {
-            flex-direction: column;
-            text-align: center;
-        }
-}
-
 /* ===== INTERACTIVE FEATURES (works with script.js) ===== */
 
 html { scroll-behavior: smooth; }
@@ -518,12 +497,6 @@ html { scroll-behavior: smooth; }
         .cart-drawer, .overlay, .to-top { transition: none; }
 }
 
-@media (max-width: 700px) {
-        .menu-toggle { display: inline-block; }
-        .nav-list { display: none; }
-        .nav-list.open { display: flex; }
-}
-
 .visually-label {
         position: absolute;
         width: 1px;
@@ -676,6 +649,9 @@ html {
 }
 
 #logout-btn { margin-top: 16px; }
+
+
+
 
 /* ===== Mobile layout (phones) ===== */
 @media (max-width: 700px) {
