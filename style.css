@@ -676,3 +676,81 @@ html {
 }
 
 #logout-btn { margin-top: 16px; }
+
+/* ===== Mobile layout (phones) ===== */
+@media (max-width: 700px) {
+
+        main { padding: 0 16px; }
+        section { margin: 32px 0; }
+        h2 { font-size: 1.4rem; }
+        html { scroll-padding-top: 80px; }
+
+        /* Compact header: logo + name on the left, Menu button on the right */
+        .site-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 8px 16px;
+        }
+
+        .logo-img { width: 48px; height: 48px; }
+        .brand { font-size: 1.15rem; gap: 10px; }
+
+        .menu-toggle { padding: 6px 18px; }
+
+        /* Menu opens as a clean vertical list */
+        .site-header nav { width: 100%; }
+
+        .nav-list.open {
+                flex-direction: column;
+                gap: 0;
+                padding-bottom: 8px;
+        }
+
+        .nav-list.open a {
+                padding: 12px 4px;
+                border-bottom: 1px solid #D7E4D1;
+        }
+
+        /* Smaller, tighter hero */
+        .hero { padding: 28px 20px; border-radius: 12px; }
+        .hero h1 { font-size: 1.6rem; margin: 0 0 12px; }
+        .tagline { font-size: 1rem; margin: 0 0 20px; }
+
+        .hero-buttons { flex-direction: column; gap: 10px; }
+        .hero-buttons .btn {
+                width: 100%;
+                padding: 12px 20px;
+                text-align: center;
+        }
+
+        /* Filter buttons scroll sideways instead of wrapping */
+        .filter-bar {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 8px;
+        }
+
+        .filter-btn { flex-shrink: 0; white-space: nowrap; }
+
+        /* Two products per row */
+        .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+        }
+
+        .product-swatch { height: 170px; }
+        .product-body { padding: 10px; gap: 4px; }
+        .product-body h3 { font-size: 0.95rem; }
+        .product-body p { font-size: 0.8rem; }
+        .product-price { font-size: 1rem; }
+        .product-body .btn { padding: 8px 10px; font-size: 0.85rem; }
+
+        /* Other sections */
+        .about img { width: 180px; height: 180px; }
+        .feature { padding: 18px; }
+        .contact form { padding: 16px; max-width: 100%; }
+        .modal-box { padding: 20px; }
+}
