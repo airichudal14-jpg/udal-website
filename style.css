@@ -157,7 +157,7 @@ section {
 /* Features Section */
 .feature-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(20px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
        
 }
@@ -228,7 +228,7 @@ section {
         margin: 4px 0;
 }
 
-/* ===== INTERACTIVE FEATURES (works with script.js) ===== */
+/* ===== INTERACTIVE ===== */
 
 html { scroll-behavior: smooth; }
 
@@ -667,19 +667,27 @@ html {
                 justify-content: space-between;
                 align-items: center;
                 flex-wrap: wrap;
-                gap: 8px;
+                gap: 0 8px;             
                 padding: 8px 16px;
         }
 
         .logo-img { width: 48px; height: 48px; }
         .brand { font-size: 1.15rem; gap: 10px; }
 
-        .menu-toggle { padding: 6px 18px; }
+        .menu-toggle {
+                display: inline-block;
+                margin-left: auto;
+                padding: 6px 18px;
+        }
 
         /* Menu opens as a clean vertical list */
         .site-header nav { width: 100%; }
 
+        /* NEW: hide the links until Menu is tapped */
+        .nav-list { display: none; }
+
         .nav-list.open {
+                display: flex;         
                 flex-direction: column;
                 gap: 0;
                 padding-bottom: 8px;
@@ -724,8 +732,17 @@ html {
         .product-price { font-size: 1rem; }
         .product-body .btn { padding: 8px 10px; font-size: 0.85rem; }
 
-        /* Other sections */
+        .about {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+        }
+        .about-text { max-width: 100%; }
+
         .about img { width: 180px; height: 180px; }
+
+        .feature-grid { grid-template-columns: 1fr; gap: 14px; }
+
         .feature { padding: 18px; }
         .contact form { padding: 16px; max-width: 100%; }
         .modal-box { padding: 20px; }
