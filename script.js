@@ -1,6 +1,4 @@
 // UNFOLD - interactive features
-// 1. Mobile menu   2. Product list + category filter   3. Shopping cart
-// 4. Contact form validation   5. Back-to-top button
 
 // ---------- Helpers ----------
 const peso = (n) => "₱" + n.toLocaleString("en-PH");
@@ -23,18 +21,15 @@ navList.addEventListener("click", (e) => {
 });
 
 // ---------- 2. Products ----------
-// Sample products. Replace names, prices and colors with your real items.
-// "image" is the photo file inside the images folder. If the file is missing,
-// the card shows the colored "color" block instead.
 const products = [
     { id: 1, image: "images/knit-top.jpg", name: "Cropped Knit Top",      category: "tops",    price: 299,  color: "#F5E8E8", desc: "Soft, stretchy and easy to style.", isNew: true },
     { id: 2, image: "images/satin-cami.jpg", name: "Satin Cami Top",        category: "tops",    price: 299,  color: "#D7E4D1", desc: "Smooth satin with adjustable straps.", isNew: false },
-    { id: 3, image: "images/floral-midi.jpg", name: "Floral Midi Dress",     category: "dresses", price: 599,  color: "#F2C9C9", desc: "Light fabric for everyday outings.", isNew: true },
-    { id: 4, image: "images/sage-wrap.jpg", name: "Sage Wrap Dress",       category: "dresses", price: 699,  color: "#C3D2BC", desc: "A flattering wrap fit in sage green.", isNew: false },
+    { id: 3, image: "images/floral-midi.jpg", name: "Floral Midi Dress",     category: "dresses", price: 449,  color: "#F2C9C9", desc: "Light fabric for everyday outings.", isNew: true },
+    { id: 4, image: "images/sage-wrap.jpg", name: "Sage Wrap Dress",       category: "dresses", price: 499,  color: "#C3D2BC", desc: "A flattering wrap fit in sage green.", isNew: false },
     { id: 5, image: "images/trousers.jpg", name: "High-Waist Trousers",   category: "bottoms", price: 399,  color: "#E8DCC8", desc: "Comfortable wide-leg cut.", isNew: false },
     { id: 6, image: "images/pleated-skirt.jpg", name: "Pleated Mini Skirt",    category: "bottoms", price: 249,  color: "#F5E8E8", desc: "Pleats that move with you.", isNew: true },
-    { id: 7, image: "images/linen-set.jpg", name: "Linen Co-ord Set",      category: "sets",    price: 899, color: "#D7E4D1", desc: "Matching top and pants in breathable linen.", isNew: false },
-    { id: 8, image: "images/lounge-set.jpg", name: "Ribbed Lounge Set",     category: "sets",    price: 859, color: "#F2C9C9", desc: "Cozy matching set for home or errands.", isNew: true }
+    { id: 7, image: "images/linen-set.jpg", name: "Linen Co-ord Set",      category: "sets",    price: 399, color: "#D7E4D1", desc: "Matching top and pants in breathable linen.", isNew: false },
+    { id: 8, image: "images/lounge-set.jpg", name: "Ribbed Lounge Set",     category: "sets",    price: 359, color: "#F2C9C9", desc: "Cozy matching set for home or errands.", isNew: true }
 ];
 
 const sizes = ["s", "m", "l", "xl"];
