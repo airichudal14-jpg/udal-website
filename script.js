@@ -46,7 +46,7 @@ function showProducts(category) {
 
     grid.innerHTML = list.map((p) => `
         <article class="product">
-            <div class="product-swatch" style="background-color:${p.color}">
+            <div class="product-swatch">
                 <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">
                 ${p.isNew ? '<span class="product-tag">New</span>' : ""}
             </div>

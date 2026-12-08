@@ -98,11 +98,6 @@ section {
         font-size: 1.0rem;
 }
 
-.tagline-lead {
-        display: block;
-        text-align: center;
-}
-
 .hero-buttons {
         display: flex;
         flex-wrap: wrap;
@@ -298,7 +293,6 @@ html { scroll-behavior: smooth; }
 
 .product-swatch {
         position: relative;
-        height: 170px;
 }
 
 .product-tag {
@@ -451,7 +445,7 @@ html { scroll-behavior: smooth; }
 
 .qty button:hover { background-color: #D7E4D1; }
 
-.remove-btn {
+.qty .remove-btn {
         margin-left: auto;
         border: none;
         background: transparent;
@@ -459,6 +453,10 @@ html { scroll-behavior: smooth; }
         font-family: "Poppins", sans-serif;
         cursor: pointer;
         text-decoration: underline;
+        width: auto;
+        height: auto;
+        padding: 0;
+        border-radius: 0;
 }
 
 .cart-foot {
@@ -509,7 +507,7 @@ html { scroll-behavior: smooth; }
 .product-swatch {
         height: 240px;                 
         overflow: hidden;
-        background-color: #ffffff !important;   
+        background-color: #ffffff;
 }
 
 .product-swatch img {
